@@ -1,0 +1,33 @@
+.share-page {
+  min-height: 100vh;
+  background: var(--color-page);
+}
+
+.share-page-header {
+  padding: 24px 48px;
+}
+
+.share-page-main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.share-page-card {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.share-page-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-highlight);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 18px;
+}

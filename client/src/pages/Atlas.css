@@ -1,0 +1,24 @@
+.atlas-title {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.atlas-subtitle {
+  color: var(--color-ink-soft);
+  margin-bottom: 20px;
+}
+
+.atlas-empty {
+  color: var(--color-ink-soft);
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 500px;
+}
+
+.atlas-map {
+  height: 560px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -12px rgba(31, 51, 84, 0.18);
+}

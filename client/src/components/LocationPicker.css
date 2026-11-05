@@ -1,0 +1,77 @@
+.location-picker-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffdf4;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.location-picker {
+  background: #fffdf4;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.location-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.location-picker-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+.location-picker-remove {
+  background: none;
+  border: none;
+  color: var(--color-error-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.location-picker-name {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.location-picker-map {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.location-picker-current {
+  background: none;
+  border: none;
+  color: var(--color-link);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.location-picker-hint {
+  font-size: 11px;
+  color: var(--color-ink-soft);
+  margin-top: 6px;
+}

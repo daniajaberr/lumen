@@ -1,0 +1,78 @@
+.write-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.write-header h1 {
+  font-size: 32px;
+}
+
+.write-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.write-card {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 680px;
+}
+
+.write-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  margin-bottom: 10px;
+}
+
+.write-title {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--color-ink);
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.write-title::placeholder {
+  color: #8a9bb8;
+}
+
+.write-title:focus {
+  outline: none;
+}
+
+.write-body {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--color-ink);
+  resize: vertical;
+  padding: 0;
+}
+
+.write-body::placeholder {
+  color: #8a9bb8;
+}
+
+.write-body:focus {
+  outline: none;
+}
+
+.write-body-error {
+  outline: 2px solid var(--color-error-border);
+  outline-offset: 4px;
+}

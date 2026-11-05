@@ -1,0 +1,66 @@
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-hero {
+  flex: 1;
+  background: var(--color-highlight);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: relative;
+}
+
+.auth-hero > .logo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+}
+
+.auth-hero-glow {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9ad 0%, var(--color-highlight) 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-hero-icon {
+  width: 110px;
+  height: 110px;
+  border-radius: 28px;
+}
+
+.auth-hero-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: center;
+  color: var(--color-ink-soft);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.auth-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--color-page);
+}
+
+@media (max-width: 800px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-hero {
+    min-height: 240px;
+  }
+}

@@ -1,0 +1,47 @@
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-form-subcopy {
+  color: var(--color-ink-soft);
+  margin-top: -10px;
+}
+
+.auth-form-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+}
+
+.password-input {
+  position: relative;
+  display: flex;
+}
+
+.password-input input {
+  flex: 1;
+  padding-right: 60px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-link);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}

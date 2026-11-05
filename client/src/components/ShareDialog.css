@@ -1,0 +1,28 @@
+.share-dialog {
+  max-width: 440px;
+}
+
+.share-dialog p {
+  text-align: left;
+}
+
+.share-dialog-link {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.share-dialog-link input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: #fffdf4;
+  color: var(--color-ink);
+}
+
+.share-dialog-revoke {
+  width: 100%;
+}

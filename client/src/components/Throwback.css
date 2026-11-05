@@ -1,0 +1,74 @@
+.throwback {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--color-card);
+  border-radius: 18px;
+  padding: 20px;
+  align-self: flex-start;
+}
+
+.throwback-heading {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+  margin-bottom: 14px;
+}
+
+.throwback-empty {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+}
+
+.throwback-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.throwback-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.throwback-item-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mood-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.throwback-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.throwback-item-meta {
+  font-size: 11px;
+  color: var(--color-ink-soft);
+}
+
+.throwback-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .throwback {
+    width: auto;
+  }
+}
