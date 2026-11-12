@@ -4,6 +4,31 @@ A private journaling web app. See [docs/PRD.md](docs/PRD.md) for the full
 product spec and [CLAUDE.md](CLAUDE.md) for the project's working
 conventions.
 
+## Current status (read this first if picking the project back up)
+
+- ✅ **Phases 1–4 are done, tested, and pushed to GitHub**
+  (`github.com/daniajaberr/lumen`). Nothing below is built yet.
+- 🔜 **Next up: deploy Lumen for real**, before adding any new features.
+  Decisions made so far:
+  - Database and photo storage are currently **local-only** — this is the
+    main blocker to deploying, since hosting platforms wipe local disk on
+    every redeploy. Photos need to move to cloud object storage
+    (leaning **Cloudflare R2** — not yet set up).
+  - Hosting platform for the backend/database: **undecided** between
+    **Render** (free tier, has a cold-start delay) and **Railway** (no
+    cold starts, no permanent free tier). Still deciding.
+- 🔜 **After deployment: AI journal companion** (a chat feature, references
+  your entries). Decisions already made for this:
+  - Provider: **Anthropic Claude**, model **Haiku 4.5** (cheap, fast, good
+    fit for warm conversational replies — not a reasoning-heavy task).
+  - It should see your entries as context (not a disconnected chat).
+  - Chat history should be **saved** (new `conversations`/`messages`
+    tables), not ephemeral.
+  - Needs: an Anthropic API key (console.anthropic.com), and the
+    `@anthropic-ai/sdk` npm package (not yet installed — ask before adding).
+  - `CLAUDE.md` currently lists "AI companion" as **out of scope** — update
+    that doc as part of this phase, don't just build around it.
+
 ## Features
 
 - Accounts, journaling (write/edit/delete entries), moods, a monthly
