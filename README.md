@@ -19,13 +19,18 @@ conventions.
     cold starts, no permanent free tier). Still deciding.
 - 🔜 **After deployment: AI journal companion** (a chat feature, references
   your entries). Decisions already made for this:
-  - Provider: **Anthropic Claude**, model **Haiku 4.5** (cheap, fast, good
-    fit for warm conversational replies — not a reasoning-heavy task).
+  - Provider: **OpenRouter** (not direct Anthropic) — Dani's choice, to
+    learn OpenRouter since they'll likely use it more in future projects.
+    Model to start with: Claude Haiku 4.5, via OpenRouter's model string
+    for it (not yet confirmed — look up OpenRouter's current docs when
+    building this, don't guess the model ID).
   - It should see your entries as context (not a disconnected chat).
   - Chat history should be **saved** (new `conversations`/`messages`
     tables), not ephemeral.
-  - Needs: an Anthropic API key (console.anthropic.com), and the
-    `@anthropic-ai/sdk` npm package (not yet installed — ask before adding).
+  - Needs: an OpenRouter API key (openrouter.ai). Likely **no new npm
+    package** — OpenRouter is a plain HTTP API, Node 24 has `fetch`
+    built in, so raw `fetch` calls are probably enough (confirm this
+    holds once we're actually building it).
   - `CLAUDE.md` currently lists "AI companion" as **out of scope** — update
     that doc as part of this phase, don't just build around it.
 
