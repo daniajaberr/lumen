@@ -1,0 +1,47 @@
+%%{init: {"theme": "default"}}%%
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant P as Calendar (React)
+    participant C as api/client.js
+    participant A as requireAuth
+    participant R as EntriesRouter
+    participant DB as PostgreSQL
+
+    U->>P: Open "Calendar"
+    P->>C: get("/entries/calendar?month=YYYY-MM")
+    C->>A: GET /api/entries/calendar (JWT cookie)
+    alt token missing or invalid
+        A-->>C: 401 Not signed in
+        C-->>P: error
+        P-->>U: Show error banner
+    else token valid
+        A->>R: next() with req.user
+        R->>R: monthSchema.safeParse(month)
+        alt month format invalid
+            R-->>C: 400 Invalid month
+            C-->>P: error
+            P-->>U: Show error banner
+        else month format valid
+            R->>DB: SELECT ... GROUP BY created_at::date
+            DB-->>R: one row per day with its moods
+            R-->>C: 200 days
+            C-->>P: days
+            P-->>U: Show the month colored by mood
+        end
+    end
+
+    U->>P: Click a day
+    P->>C: get("/entries?date=YYYY-MM-DD")
+    C->>A: GET /api/entries?date= (JWT cookie)
+    A->>R: next() with req.user
+    R->>R: dateSchema.safeParse(date)
+    R->>DB: SELECT ... WHERE user_id = $1 AND created_at::date = $2
+    DB-->>R: entries of that day
+    R-->>C: 200 entries
+    C-->>P: entries
+    alt no entries on that day
+        P-->>U: Show "No entries on this day"
+    else entries found
+        P-->>U: Show the day's entries
+    end

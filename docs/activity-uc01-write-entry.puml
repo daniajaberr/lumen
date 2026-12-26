@@ -1,0 +1,54 @@
+@startuml
+scale 2
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1F2340
+skinparam ActivityDiamondBackgroundColor #EEF0FC
+skinparam ActivityDiamondBorderColor #6366F1
+skinparam ArrowColor #1F2340
+skinparam SwimlaneBorderColor #1F2340
+
+|#FDF2FD|User|
+|#ECFDF8|Frontend (React)|
+|#F0FDF4|Backend API|
+|#F5F3FF|Database|
+
+|User|
+start
+:Click "New entry";
+|Frontend (React)|
+:Open the editor with today's date;
+repeat
+  |User|
+  :Write the body, and optionally add a title, mood, location or photos;
+  :Click "Save entry";
+  |Frontend (React)|
+  if (Is the body empty?) then (yes)
+    :Show "Write something before saving";
+  else (no)
+    :Send POST /api/entries;
+    |Backend API|
+    if (Are the token and input valid?) then (yes)
+      |Database|
+      :Insert the entry;
+    else (no)
+      |Backend API|
+      :Return 401 or 400;
+      |Frontend (React)|
+      :Show the error banner;
+    endif
+  endif
+repeat while (Was the entry saved?) is (no) not (yes)
+|Frontend (React)|
+if (Were photos selected?) then (yes)
+  :Upload the photos;
+  |Backend API|
+  :Save the files and the photo records;
+  |Frontend (React)|
+  if (Did the upload fail?) then (yes)
+    :Show the error banner (the entry is still saved);
+  endif
+endif
+:Open the new entry page;
+|User|
+stop
+@enduml

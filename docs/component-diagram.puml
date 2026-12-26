@@ -1,0 +1,64 @@
+@startuml
+scale 2
+skinparam componentStyle uml2
+skinparam ArrowColor #1F2340
+skinparam ComponentBorderColor #1F2340
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam PackageBorderColor #1F2340
+skinparam InterfaceBorderColor #1F2340
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #1F2340
+skinparam FolderBorderColor #1F2340
+skinparam CloudBorderColor #1F2340
+
+package "Frontend (React SPA)" #ECFDF8 {
+  [Auth pages\nLogin, Register] as FAuth
+  [Entry pages\nEntriesList, WriteEntry, SingleEntry] as FEntries
+  [Feature pages\nCalendar, Search, Atlas] as FFeatures
+  [SharePage] as FShare
+  [AuthContext] as Ctx
+  [api/client.js] as Api
+}
+
+interface "REST API\n/api/*" as REST
+
+package "Backend API (Express)" #F0FDF4 {
+  [AuthRouter] as BAuth
+  [EntriesRouter] as BEntries
+  [ShareViewRouter] as BShare
+  [requireAuth] as Mw
+  [upload (Multer)] as Up
+  [pdf utils] as Pdf
+  [db/pool.js] as Pool
+}
+
+database "PostgreSQL" as DB #F5F3FF
+folder "File storage\nserver/uploads/" as FS #FEF2F2
+cloud "OpenStreetMap" as OSM #FFFFFF
+
+FAuth --> Ctx
+Ctx --> Api
+FEntries --> Api
+FFeatures --> Api
+FShare --> Api
+Api --> REST : HTTP, JSON, JWT cookie
+
+REST -- BAuth
+REST -- BEntries
+REST -- BShare
+
+BAuth --> Mw
+BEntries --> Mw
+BEntries --> Up
+BEntries --> Pdf
+BAuth --> Pool
+BEntries --> Pool
+BShare --> Pool
+Pool --> DB : parameterized SQL
+Up --> FS
+Pdf --> FS
+BShare --> FS
+
+FEntries ..> OSM : map tiles
+FFeatures ..> OSM : map tiles
+@enduml

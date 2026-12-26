@@ -1,0 +1,92 @@
+%%{init: {"theme": "default", "themeVariables": {"background": "#ffffff"}}}%%
+classDiagram
+    direction LR
+
+    class User {
+        +int id
+        +string name
+        +string email
+        -string passwordHash
+        +datetime createdAt
+    }
+
+    class Entry {
+        +int id
+        +int userId
+        +string title
+        +string body
+        +Mood mood
+        +decimal latitude
+        +decimal longitude
+        +string locationName
+        +datetime createdAt
+        +datetime updatedAt
+    }
+
+    class EntryPhoto {
+        +int id
+        +int entryId
+        +string filename
+        +datetime createdAt
+    }
+
+    class ShareLink {
+        +int id
+        +int entryId
+        +string token
+        +datetime createdAt
+    }
+
+    class Mood {
+        <<enumeration>>
+        great
+        good
+        okay
+        low
+        awful
+    }
+
+    class AuthRouter {
+        +register(name, email, password) User
+        +login(email, password) User
+        +logout() void
+        +me() User
+        -setAuthCookie(res, user) void
+    }
+
+    class EntriesRouter {
+        +list(q, date) Entry[]
+        +create(title, body, mood, location) Entry
+        +getById(id) Entry
+        +update(id, fields) Entry
+        +delete(id) void
+        +calendar(month) Day[]
+        +throwback() Entry[]
+        +exportPdf() PDF
+        +addPhotos(id, files) EntryPhoto[]
+        +createShareLink(id) ShareLink
+        +revokeShareLink(id) void
+        -findOwnedEntry(entryId, userId) Entry
+    }
+
+    class ShareViewRouter {
+        +viewShared(token) Entry
+        -findSharedEntry(token) Entry
+    }
+
+    class RequireAuth {
+        <<middleware>>
+        +requireAuth(req, res, next) void
+    }
+
+    User "1" *-- "0..*" Entry : writes
+    Entry "1" *-- "0..*" EntryPhoto : has
+    Entry "1" *-- "0..1" ShareLink : shared by
+    Entry --> Mood : uses
+
+    AuthRouter ..> User : manages
+    EntriesRouter ..> Entry : manages
+    EntriesRouter ..> EntryPhoto : manages
+    EntriesRouter ..> ShareLink : manages
+    ShareViewRouter ..> ShareLink : reads
+    EntriesRouter ..> RequireAuth : protected by

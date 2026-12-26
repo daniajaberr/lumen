@@ -1,0 +1,53 @@
+@startuml
+scale 2
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1F2340
+skinparam ActivityDiamondBackgroundColor #EEF0FC
+skinparam ActivityDiamondBorderColor #6366F1
+skinparam ArrowColor #1F2340
+skinparam SwimlaneBorderColor #1F2340
+
+|#FDF2FD|User|
+|#ECFDF8|Frontend (React)|
+|#F0FDF4|Backend API|
+|#F5F3FF|Database|
+
+|User|
+start
+:Click "Calendar";
+|Frontend (React)|
+:Set the month to the current month;
+repeat
+  :Request the month's days;
+  |Backend API|
+  if (Are the token and month valid?) then (yes)
+    |Database|
+    :Find the days with entries and their moods;
+    |Frontend (React)|
+    :Show the month, each day colored by its mood;
+  else (no)
+    |Backend API|
+    :Return 401 or 400;
+    |Frontend (React)|
+    :Show the error banner;
+  endif
+  |User|
+  if (Select a day?) then (yes)
+    |Frontend (React)|
+    :Request the entries of that day;
+    |Backend API|
+    :Check the token and the date;
+    |Database|
+    :Find the entries of that day;
+    |Frontend (React)|
+    if (Are there entries?) then (yes)
+      :Show the day's entries;
+    else (no)
+      :Show "No entries on this day";
+    endif
+  endif
+  |Frontend (React)|
+repeat while (Move to another month?) is (yes) not (no)
+|User|
+stop
+@enduml

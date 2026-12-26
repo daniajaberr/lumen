@@ -1,0 +1,48 @@
+%%{init: {"theme": "default"}}%%
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant W as WriteEntry (React)
+    participant C as api/client.js
+    participant A as requireAuth
+    participant R as EntriesRouter
+    participant DB as PostgreSQL
+    participant FS as File storage
+
+    U->>W: Click "Save entry"
+    alt body is empty
+        W-->>U: Show "Write something before saving"
+    else body is not empty
+        W->>C: post("/entries", payload)
+        C->>A: POST /api/entries (JWT cookie)
+        alt token missing or invalid
+            A-->>C: 401 Not signed in
+            C-->>W: error
+            W-->>U: Show error banner
+        else token valid
+            A->>R: next() with req.user
+            R->>R: entryInputSchema.safeParse(body)
+            alt input invalid
+                R-->>C: 400 error message
+                C-->>W: error
+                W-->>U: Show error banner
+            else input valid
+                R->>DB: INSERT INTO entries ... RETURNING
+                DB-->>R: new entry row
+                R-->>C: 201 entry
+                C-->>W: entry
+                opt photos were selected
+                    W->>C: postFormData("/entries/:id/photos")
+                    C->>A: POST /api/entries/:id/photos
+                    A->>R: next() with req.user
+                    R->>FS: Multer saves the files
+                    R->>R: findOwnedEntry(id, userId)
+                    R->>DB: INSERT INTO entry_photos
+                    DB-->>R: photo rows
+                    R-->>C: 201 photos
+                    C-->>W: photos
+                end
+                W-->>U: Open the new entry page
+            end
+        end
+    end

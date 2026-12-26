@@ -1,0 +1,48 @@
+%%{init: {"theme": "default"}}%%
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant L as Login (React)
+    participant X as AuthContext
+    participant C as api/client.js
+    participant RL as authLimiter
+    participant R as AuthRouter
+    participant DB as PostgreSQL
+
+    U->>L: Submit email and password
+    alt a field is empty
+        L-->>U: Show inline error
+    else both fields filled
+        L->>X: login(email, password)
+        X->>C: post("/auth/login", credentials)
+        C->>RL: POST /api/auth/login
+        alt too many attempts in 15 minutes
+            RL-->>C: 429 Too many attempts
+            C-->>L: error
+            L-->>U: Show error message
+        else within limit
+            RL->>R: next()
+            R->>R: loginSchema.safeParse(body)
+            R->>DB: SELECT id, name, email, password_hash FROM users WHERE email = $1
+            DB-->>R: user row or nothing
+            alt no user with this email
+                R-->>C: 401 Invalid email or password
+                C-->>L: error
+                L-->>U: Show "Invalid email or password"
+            else user found
+                R->>R: bcrypt.compare(password, password_hash)
+                alt password does not match
+                    R-->>C: 401 Invalid email or password
+                    C-->>L: error
+                    L-->>U: Show "Invalid email or password"
+                else password matches
+                    R->>R: setAuthCookie: sign JWT
+                    R-->>C: 200 user, with httpOnly JWT cookie
+                    C-->>X: user
+                    X->>X: setUser(user)
+                    X-->>L: user
+                    L-->>U: Open the entries page
+                end
+            end
+        end
+    end

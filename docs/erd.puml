@@ -1,0 +1,54 @@
+@startuml
+scale 2
+hide circle
+left to right direction
+skinparam linetype ortho
+skinparam ranksep 160
+skinparam nodesep 60
+skinparam ArrowColor #1F2340
+skinparam ClassBorderColor #1F2340
+skinparam ClassFontStyle bold
+
+entity "users" as users #FDF2FD {
+  * id : SERIAL (PK)
+  --
+  * name : TEXT
+  * email : TEXT (UK)
+  * password_hash : TEXT
+  * created_at : TIMESTAMPTZ
+}
+
+entity "entries" as entries #ECFDF8 {
+  * id : SERIAL (PK)
+  --
+  * user_id : INTEGER (FK)
+  title : TEXT
+  * body : TEXT
+  mood : TEXT
+  latitude : NUMERIC(9,6)
+  longitude : NUMERIC(9,6)
+  location_name : TEXT
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+
+entity "entry_photos" as entry_photos #FFF7ED {
+  * id : SERIAL (PK)
+  --
+  * entry_id : INTEGER (FK)
+  * filename : TEXT
+  * created_at : TIMESTAMPTZ
+}
+
+entity "share_links" as share_links #ECFEFF {
+  * id : SERIAL (PK)
+  --
+  * entry_id : INTEGER (FK, UK)
+  * token : TEXT (UK)
+  * created_at : TIMESTAMPTZ
+}
+
+users ||--o{ entries : writes
+entries ||--o{ entry_photos : has
+entries ||--o| share_links : "shared by"
+@enduml
