@@ -37,9 +37,7 @@ const entryInputSchema = z
       .optional()
       .transform((value) => value ?? null),
     location_name: z
-      .string()
-      .trim()
-      .max(200)
+      .union([z.string().trim().max(200), z.null()])
       .optional()
       .transform((value) => (value ? value : null)),
   })

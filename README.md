@@ -1,8 +1,7 @@
 # Lumen
 
 A private journaling web app. See [docs/PRD.md](docs/PRD.md) for the full
-product spec and [CLAUDE.md](CLAUDE.md) for the project's working
-conventions.
+product spec.
 
 ## Current status (read this first if picking the project back up)
 
@@ -146,6 +145,5 @@ journal-app/
 ├── server/        Express API
 │   ├── db/migrations/   SQL migration files, applied in order
 │   └── uploads/          Uploaded photos live here (git-ignored)
-├── docs/          PRD.md and mockups/
-└── CLAUDE.md      Working conventions for this project
+└── docs/          PRD.md and mockups/
 ```
